@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепти</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+<header><div class="container topbar"><strong class="brand">Кулінарія</strong><nav><ul><li><a href="/">Головна</a></li><li><a href="/recipes">Рецепти</a></li><li><a href="/recipes/new">Додати рецепт</a></li><li><a href="/meal-planner">Планувальник</a></li><li><a href="/contacts">Контакти</a></li></ul></nav></div></header>
+<main class="container">
+    <h1>Усі рецепти</h1>
+    <section class="card">
+        <div class="form-block">
+            <input id="searchInput" type="text" placeholder="Пошук за назвою">
+            <select id="categoryFilter">
+                <option value="">Усі категорії</option>
+                <option th:each="c : ${categories}" th:value="${c.name}" th:text="${c.name}"></option>
+            </select>
+            <select id="sortBy">
+                <option value="title-asc">Сортувати: назва А-Я</option>
+                <option value="title-desc">Сортувати: назва Я-А</option>
+                <option value="calories-asc">Калорії: менше-більше</option>
+                <option value="calories-desc">Калорії: більше-менше</option>
+                <option value="time-asc">Час: швидкі спочатку</option>
+                <option value="time-desc">Час: довші спочатку</option>
+            </select>
+        </div>
+    </section>
+    <section class="grid cards" id="recipeList">
+        <article class="card recipe-card" th:each="recipe : ${recipes}" th:attr="data-category=${recipe.category.name},data-calories=${recipe.calories},data-time=${recipe.prepTimeMinutes}">
+            <img class="image-cover" th:src="${recipe.imageUrl}" th:alt="${'Фото страви ' + recipe.title}" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Фото страви">
+            <h3 th:text="${recipe.title}">Назва</h3>
+            <p class="muted" th:text="${recipe.category.name}">Категорія</p>
+            <p class="meta-inline">
+                <span th:text="${recipe.prepTimeMinutes + ' хв'}">30 хв</span> •
+                <span th:text="${recipe.difficulty}">Легко</span> •
+                <span th:text="${recipe.calories + ' ккал'}">250 ккал</span>
+            </p>
+            <p th:text="${recipe.description}">Опис</p>
+            <a th:href="@{/recipes/{id}(id=${recipe.id})}">Відкрити</a>
+        </article>
+    </section>
+</main>
+<footer><div class="container">Кулінарія, 2026</div></footer>
+<script src="/js/recipes.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планувальник меню</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+<header><div class="container topbar"><strong class="brand">Кулінарія</strong><nav><ul><li><a href="/">Головна</a></li><li><a href="/recipes">Рецепти</a></li><li><a href="/recipes/new">Додати рецепт</a></li><li><a href="/meal-planner">Планувальник</a></li><li><a href="/contacts">Контакти</a></li></ul></nav></div></header>
+<main class="container">
+    <h1>Планувальник меню</h1>
+    <section class="card" style="margin-bottom: 16px;">
+        <img class="image-cover" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1200&q=80" alt="Планування меню">
+    </section>
+    <section class="card form-block">
+        <select id="plannerRecipe">
+            <option value="">Оберіть страву</option>
+            <option th:each="r : ${recipes}" th:text="${r.title}" th:value="${r.title}" th:attr="data-calories=${r.calories},data-time=${r.prepTimeMinutes}"></option>
+        </select>
+        <button id="addRecipeBtn" type="button">Додати в план</button>
+    </section>
+    <section class="card">
+        <h2>План на день</h2>
+        <ul id="planList"></ul>
+        <p><strong>Сумарні калорії:</strong> <span id="totalCalories">0</span></p>
+        <p><strong>Сумарний час:</strong> <span id="totalMinutes">0</span> хв</p>
+        <button id="clearPlanBtn" type="button">Очистити план</button>
+    </section>
+</main>
+<footer><div class="container">Кулінарія, 2026</div></footer>
+<script src="/js/meal-planner.js"></script>
+</body>
+</html>

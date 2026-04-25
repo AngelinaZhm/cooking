@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деталі рецепта</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+<header><div class="container topbar"><strong class="brand">Кулінарія</strong><nav><ul><li><a href="/">Головна</a></li><li><a href="/recipes">Рецепти</a></li><li><a href="/meal-planner">Планувальник</a></li><li><a href="/contacts">Контакти</a></li></ul></nav></div></header>
+<main class="container">
+    <article class="card">
+        <img class="image-cover details-cover" th:src="${recipe.imageUrl}" th:alt="${'Фото страви ' + recipe.title}" src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=80" alt="Фото рецепта">
+        <h1 th:text="${recipe.title}">Назва</h1>
+        <p class="muted">Категорія: <span th:text="${recipe.category.name}">Категорія</span></p>
+        <p class="meta-inline">
+            <span th:text="${recipe.prepTimeMinutes + ' хв'}">30 хв</span> •
+            <span th:text="${recipe.difficulty}">Легко</span> •
+            <span th:text="${recipe.servings + ' порції'}">2 порції</span> •
+            <span th:text="${recipe.calories + ' ккал'}">250 ккал</span>
+        </p>
+        <p th:text="${recipe.description}">Опис</p>
+        <h3>Кроки</h3>
+        <p th:text="${recipe.steps}">Кроки</p>
+    </article>
+</main>
+<footer><div class="container">Кулінарія, 2026</div></footer>
+</body>
+</html>

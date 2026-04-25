@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категорії</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+<header><div class="container topbar"><strong>Кулінарія</strong><nav><ul><li><a href="/">Головна</a></li><li><a href="/categories">Категорії</a></li></ul></nav></div></header>
+<main class="container">
+    <h1>Категорії рецептів</h1>
+    <div class="grid cards">
+        <article class="card" th:each="category : ${categories}">
+            <h3 th:text="${category.name}">Назва</h3>
+            <p th:text="${category.description}">Опис</p>
+        </article>
+    </div>
+</main>
+<footer><div class="container">Кулінарія, 2026</div></footer>
+</body>
+</html>

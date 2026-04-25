@@ -1,0 +1,41 @@
+:root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-soft: #f9fbff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #ea580c;
+    --primary-dark: #c2410c;
+    --border: #e5e7eb;
+    --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top left, #fff6ed 0%, var(--bg) 40%);
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+    margin-top: 0;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary);
+}

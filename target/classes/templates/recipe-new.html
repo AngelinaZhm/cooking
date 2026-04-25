@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додати рецепт</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+<header><div class="container topbar"><strong class="brand">Кулінарія</strong><nav><ul><li><a href="/">Головна</a></li><li><a href="/recipes">Рецепти</a></li><li><a href="/meal-planner">Планувальник</a></li><li><a href="/contacts">Контакти</a></li></ul></nav></div></header>
+<main class="container">
+    <h1>Новий рецепт</h1>
+    <form class="form-block card" method="post" action="/recipes/new">
+        <input name="title" type="text" placeholder="Назва" required>
+        <textarea name="description" rows="3" placeholder="Короткий опис" required></textarea>
+        <textarea name="steps" rows="5" placeholder="Кроки приготування" required></textarea>
+        <input name="calories" type="number" min="1" placeholder="Калорії" required>
+        <input name="prepTimeMinutes" type="number" min="5" placeholder="Час приготування (хв)" required>
+        <select name="difficulty" required>
+            <option value="">Складність</option>
+            <option value="Легко">Легко</option>
+            <option value="Середньо">Середньо</option>
+            <option value="Складно">Складно</option>
+        </select>
+        <input name="servings" type="number" min="1" placeholder="Кількість порцій" required>
+        <input name="imageUrl" type="url" placeholder="URL фото страви" required>
+        <select name="categoryId" required>
+            <option value="">Оберіть категорію</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+        </select>
+        <button type="submit">Зберегти</button>
+    </form>
+</main>
+<footer><div class="container">Кулінарія, 2026</div></footer>
+</body>
+</html>
